@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evagenesis Biosciences | Computational biology for regeneration research</title>
+<meta name="description" content="RNA-seq, single-cell and meta-analysis services for regeneration, fibrosis and wound-healing labs. Fixed prices, fast turnaround.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evagenesis Biosciences | Every beginning starts with data.">
+<meta property="og:description" content="RNA-seq, single-cell and meta-analysis services for regeneration, fibrosis and wound-healing labs. Fixed prices, fast turnaround.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2315183a'/%3E%3Cpath d='M50 14l9 24 25 2-19 16 6 25-21-14-21 14 6-25-19-16 25-2z' fill='%23e0568a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#fbf8fb; --surface:#f1ecf5; --ink:#1d1b2a; --muted:#5d5a70; --line:#d9d2e3;
+  --lily:#b0285f; --lily-ink:#ffffff; --night:#15183a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#11122b; --surface:#1a1c3d; --ink:#f1edf6; --muted:#b4b0c8; --line:#32345c; --lily:#e0568a; --lily-ink:#15183a; --night:#0b0c1e; color-scheme: dark;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--lily)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lily);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font-family:"Newsreader",Georgia,serif;font-size:1.25rem;font-weight:600;text-decoration:none;color:var(--ink)}
+nav a{margin-left:20px;color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--lily)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.01em}
+.hero p{max-width:34em;color:var(--muted);font-size:1.15rem;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--lily);color:var(--lily-ink);padding:13px 24px;border-radius:6px;text-decoration:none;font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);margin-left:10px}
+.sky{width:100%;height:auto;max-width:320px;justify-self:center}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:38em;margin:0 0 32px}
+.svc{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:12px 32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc:last-of-type{border-bottom:0}
+.svc h3{font-size:1.4rem}
+.svc .for{color:var(--muted);font-size:.95rem;margin-top:6px}
+.svc ul{margin:0;padding-left:1.1em}
+.svc li{margin:2px 0}
+.price{text-align:right;white-space:nowrap}
+.price b{display:block;font-family:"Newsreader",Georgia,serif;font-size:2rem;font-weight:600}
+.price span{color:var(--muted);font-size:.9rem}
+.work{display:grid;grid-template-columns:1fr 2fr;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.work:last-of-type{border-bottom:0}
+.work h3{font-size:1.2rem}
+.work p{margin:0;color:var(--muted)}
+.work .m{font-size:.9rem;color:var(--lily);margin-top:6px;display:block}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.about p{margin:0 0 14px}
+.facts{background:var(--surface);border-radius:10px;padding:22px 24px;margin:0;list-style:none}
+.facts li{padding:9px 0;border-bottom:1px solid var(--line)}
+.facts li:last-child{border-bottom:0}
+.facts b{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;font-weight:600;margin-right:6px}
+.note{background:var(--surface);border-radius:8px;padding:16px 20px;margin-top:24px;color:var(--muted);font-size:.95rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--night);color:#fff;font-weight:600}
+.steps b{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cols h3{font-size:1.25rem;margin-bottom:10px}
+.cols ul{margin:0;padding-left:1.1em;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--muted)}
+.contact{background:var(--night);color:#f1edf6;border-radius:12px;padding:40px;border:0}
+.contact h2{color:#fff}
+.contact p{color:#c9c5dc;max-width:34em}
+.contact .btn{background:#e0568a;color:#15183a}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;text-align:center;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:24px}
+  .sky{max-width:220px;order:-1;justify-self:start}
+  .svc{grid-template-columns:1fr}
+  .price{text-align:left}
+  .cols{grid-template-columns:1fr}
+  .work,.about{grid-template-columns:1fr}
+  nav a{margin-left:12px}
+  .btn.ghost{margin:10px 0 0}
+  .contact{padding:28px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Evagenesis</a>
+    <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Every beginning starts with data.</h1>
+        <p>Evagenesis turns raw transcriptomic data into clear, publishable results for regeneration, fibrosis and wound-healing researchers. Fixed prices, fast delivery, reproducible code.</p>
+        <a class="btn" href="#contact">Book a free data review</a><a class="btn ghost" href="#services">See services and prices</a>
+      </div>
+      <svg class="sky" viewBox="0 0 200 220" role="img" aria-label="A constellation shaped like an upward-facing lily">
+        <g stroke="currentColor" stroke-opacity=".35" stroke-width="1.2" fill="none" style="color:var(--muted)">
+          <path d="M100 200V120M100 120L60 60M100 120L140 60M100 120L40 100M100 120L160 100M100 120L100 40"/>
+        </g>
+        <g fill="var(--lily)">
+          <circle cx="100" cy="40" r="5"/><circle cx="60" cy="60" r="4"/><circle cx="140" cy="60" r="4"/>
+          <circle cx="40" cy="100" r="3.5"/><circle cx="160" cy="100" r="3.5"/><circle cx="100" cy="120" r="5"/>
+        </g>
+        <g fill="var(--muted)"><circle cx="100" cy="160" r="2.5"/><circle cx="100" cy="200" r="2.5"/><circle cx="20" cy="30" r="1.8"/><circle cx="180" cy="50" r="1.8"/><circle cx="170" cy="170" r="1.8"/><circle cx="30" cy="170" r="1.8"/></g>
+      </svg>
+    </div>
+
+    <section id="work">
+      <h2>Research you can check</h2>
+      <p class="lead">Studies and code are on GitHub, with results published beside their limits, including the ones that didn’t work.</p>
+
+      <div class="work">
+        <div><h3>Regeneration vs scarring</h3><span class="m">Public GEO transcriptomes · DESeq2 · permutation tests</span></div>
+        <p>Mouse digit-tip and skin-wound data: four shared genes, plus a larger network that flagged Gja1. The pre-specified 4-gene classifier did not beat its permutation null (p = 0.078), and I reported it that way.</p>
+      </div>
+      <div class="work">
+        <div><h3>PLP1 mechanism map and digital twin</h3><span class="m">Protein structure · classification · held-out validation</span></div>
+        <p>371 disease variants sorted by mechanism and linked to mechanism-matched therapeutic strategies, plus a digital twin that scores diseased cells against a healthy baseline and says “no data” instead of guessing.</p>
+      </div>
+      <div class="work">
+        <div><h3>Drug design for pulmonary fibrosis (group project)</h3><span class="m">In silico screening · docking</span></div>
+        <p>A computational screen that supported ITGAV as a fibrosis switch using GEO expression data and shortlisted curcumin by docking, with predictions labeled as predictions.</p>
+      </div>
+      <div class="work">
+        <div><h3>Aging and regeneration</h3><span class="m">Cross-tissue expression analysis</span></div>
+        <p>Does a mitochondria–nucleus imbalance switch regeneration off? The answer was tissue-specific, and NAMPT stood out.</p>
+      </div>
+      <div class="work">
+        <div><h3>Bioelectricity simulation</h3><span class="m">BETSE modeling</span></div>
+        <p>Simulated cell voltage after a wound. The honest result was a null, written up as a methodological finding.</p>
+      </div>
+      <p class="note"><a href="case-study-regeneration-vs-scarring.html">Read the full case study: regeneration vs scarring →</a><br><a href="case-study-plp1-mechanism-map.html">Read the full case study: PLP1 mechanism map and digital twin →</a><br>See the full interactive studies and failure logs at <a href="https://muneeb-dotcom.github.io/">muneeb-dotcom.github.io</a> and the code at <a href="https://github.com/muneeb-dotcom">github.com/muneeb-dotcom</a>.</p>
+    </section>
+
+    <section id="services">
+      <h2>Services and prices</h2>
+      <p class="lead">Three fixed-scope packages. You know the price, the deliverables and the deadline before we start. Launch pricing for the first clients.</p>
+
+      <div class="svc">
+        <div><h3>RNA-seq report</h3><div class="for">For labs with bulk RNA-seq and no bioinformatician.</div></div>
+        <ul><li>Quality control and sample checks</li><li>Differential expression (DESeq2)</li><li>Volcano plot, heatmap, gene tables</li><li>GO and pathway enrichment</li><li>6-page report with methods, plus code</li></ul>
+        <div class="price"><b>$229</b><span>5 days</span></div>
+      </div>
+
+      <div class="svc">
+        <div><h3>Single-cell analysis</h3><div class="for">For labs with single-cell data that needs clustering and cell identities.</div></div>
+        <ul><li>QC, filtering and normalization</li><li>Clustering and UMAP</li><li>Cell-type annotation and marker genes</li><li>Differential expression between conditions</li><li>Figures, report and code (Scanpy)</li></ul>
+        <div class="price"><b>$479</b><span>7 days</span></div>
+      </div>
+
+      <div class="svc">
+        <div><h3>Meta-analysis and biomarker model</h3><div class="for">For teams asking which genes hold up across published studies.</div></div>
+        <ul><li>4 to 6 public GEO datasets, cleaned and harmonized</li><li>Cross-study comparison of changing genes</li><li>Machine-learning model with SHAP explanations</li><li>Ranked candidate gene list</li><li>Report, figures and code</li></ul>
+        <div class="price"><b>$579</b><span>10 days</span></div>
+      </div>
+
+      <p class="note">Every package: 50% upfront and 50% on delivery, two revision rounds, your results stay yours, your data stays confidential. Need ongoing help? Ask about a monthly support plan.</p>
+    </section>
+
+    <section id="process">
+      <h2>How a project works</h2>
+      <p class="lead">Simple and written down, so nothing is a surprise.</p>
+      <ol class="steps">
+        <li><div><b>Free 15-minute data review</b>Tell me about your data and goal. I tell you honestly whether I can help.</div></li>
+        <li><div><b>One-page proposal</b>Scope, deliverables, deadline and price, within 24 hours of the call.</div></li>
+        <li><div><b>Kickoff and first payment</b>You confirm the proposal and pay 50% to start.</div></li>
+        <li><div><b>Analysis and delivery</b>You receive the report, figures and code by the agreed date.</div></li>
+        <li><div><b>Review and revisions</b>A feedback call and two revision rounds, then the final 50%.</div></li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="cols">
+        <div><h3>What I need from you</h3><ul><li>Count matrix or raw data</li><li>Sample sheet: groups, conditions, replicates</li><li>Your main question</li><li>Preferred deadline</li></ul></div>
+        <div><h3>What I don’t do</h3><ul><li>Wet-lab work</li><li>Medical advice or health claims</li><li>Guaranteed “significant” results</li><li>Clinical or diagnostic use</li></ul></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Who’s behind Evagenesis</h2>
+      <div class="about">
+        <div>
+          <p>I’m Muneeb Shahzad, a biotechnology graduate of the University of Central Punjab in Lahore. I work across the wet lab and computation in regenerative biology, and I do the analysis myself, start to finish.</p>
+          <p>My tools are DESeq2, Scanpy, scikit-learn and SHAP, picked up because real questions needed them. My habit is simple: every result ships with its limitations, and predictions are labeled as predictions. You always know how far a finding can be trusted.</p>
+          <p>Outside the lab I’ve organized events, helped back 25+ student startups, and guided 34 students through molecular biology practicals, so I’m used to explaining clearly and delivering on time.</p>
+        </div>
+        <ul class="facts">
+          <li><b>5</b> computational regeneration studies</li>
+          <li><b>371</b> PLP1 variants classified</li>
+          <li><b>34</b> students guided in the lab</li>
+          <li><b>25+</b> student startups supported</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <details><summary>Why are your prices lower than other providers?</summary><p>I’m a new, focused studio taking a small number of launch clients, so I can keep overhead low and turnaround fast. Prices will rise as the client list grows.</p></details>
+      <details><summary>Will you keep my data private?</summary><p>Yes. Your data is used only for your project and is never shared or published. I’m happy to sign a confidentiality agreement.</p></details>
+      <details><summary>Can I reuse the code?</summary><p>Yes. You receive the analysis code with every project so your lab can reproduce and extend the work.</p></details>
+      <details><summary>What if my data isn’t ready?</summary><p>The free data review checks that. If something needs fixing first, I’ll tell you before you pay anything.</p></details>
+      <details><summary>Do you work with species other than human and mouse?</summary><p>Often, yes, if a good reference annotation exists. Ask in the data review.</p></details>
+      <details><summary>What data formats do you accept?</summary><p>Count matrices (CSV or TSV) with a sample sheet are ideal, and single-cell data in common formats such as 10x output or AnnData. If you only have raw sequencing reads, tell me in the data review, because that needs extra processing time.</p></details>
+      <details><summary>How do I send you my data?</summary><p>Share a private link (Google Drive, Dropbox or similar) after we agree on the project. Please don’t send data before that.</p></details>
+      <details><summary>Will you help with the methods section and figures for my paper?</summary><p>Yes. Every report includes a methods description and publication-style figures. If the work contributes substantially to a paper, we agree on acknowledgement or authorship up front.</p></details>
+      <details><summary>What if my results aren’t significant?</summary><p>I report exactly what the data shows. A null result is still a result, and I’ll explain what it means and what might explain it. I never bend the analysis to find a hit.</p></details>
+      <details><summary>Can you explain what the results mean biologically?</summary><p>Yes. I interpret pathways and patterns in the context of regeneration and fibrosis biology, and label what is a prediction versus a measurement. Experimental validation and any clinical conclusions are outside what I provide.</p></details>
+      <details><summary>What if I need extra analyses later?</summary><p>Extra analyses beyond the agreed scope are quoted separately before I start, so there are no surprise charges.</p></details>
+      <details><summary>Can you deliver faster?</summary><p>Sometimes. Tell me your deadline in the data review and I’ll say honestly whether I can meet it.</p></details>
+      <details><summary>How do I pay?</summary><p>Payment details and options are confirmed in your proposal. You pay 50% to start and 50% when you receive the final deliverables.</p></details>
+      <details><summary>What if you can’t deliver what the proposal promises?</summary><p>Then you don’t pay the second half. I’d rather lose a payment than hand over work that doesn’t meet the agreed scope.</p></details>
+    </section>
+
+    <section id="contact" class="contact" style="margin-top:24px">
+      <h2>Start with a free data review</h2>
+      <p>Send a short note about your dataset and what you want to learn. Based in Lahore, Pakistan (UTC+5). I reply within one working day.</p>
+      <a class="btn" href="mailto:evagenesis.bio@gmail.com?subject=Free%20data%20review">Email Evagenesis</a>
+    </section>
+  </main>
+
+  <footer>© Evagenesis Biosciences. Computational biology for regeneration research.<br><a href="https://github.com/evagenesis-bio">github.com/evagenesis-bio</a></footer>
+</div>
+</body>
+</html>
