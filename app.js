@@ -35,7 +35,7 @@ let mode,sequence=0;const modal=$('modal'),email='evagenesis.bio@gmail.com';
 function total(){let n=$('hours').valueAsNumber,r=rates[$('specialty').selectedIndex]*.92;$('total').textContent=$('hours').checkValidity()?money(r*n)+' estimated · '+n+' h × '+money(r):'Choose 1–200 whole hours'}
 $('hours').oninput=$('specialty').onchange=total;
 function openForm(k){
- sequence++;mode=k;$('alternative').open=false;
+ sequence++;mode=k;$('submit').disabled=false;$('submit').textContent=k==='meet'?'Request free call':'Send request';
  $('hours').disabled=k!=='custom';$('start').disabled=k!=='meet';
  $('brief').required=k!=='meet';$('brief').placeholder=k==='meet'?'Optional topic for the call':'Your goal, file types and preferred deadline. No sensitive details.';$('order').reset();$('status').replaceChildren();$('brief').setCustomValidity('');$('start').setCustomValidity('');
  $('policyText').hidden=k!=='privacy';$('order').hidden=k==='privacy';$('estimate').hidden=k!=='custom';$('meeting').hidden=k!=='meet';$('start').required=k==='meet';$('sign').checked=$('sign').disabled=k==='nda';
@@ -46,54 +46,31 @@ function openForm(k){
 all('[data-open]').forEach(b=>b.onclick=()=>openForm(b.dataset.open));$('policy').onclick=()=>openForm('privacy');$('close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()};
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')};
 $('start').oninput=()=>$('start').setCustomValidity('');$('brief').oninput=()=>$('brief').setCustomValidity('');
-$('calendar').onclick=()=>{
- const start=new Date($('start').value);
- if(!(start.getTime()>Date.now())){$('start').setCustomValidity('Choose a future time.');$('start').reportValidity();return}
- const stamp=d=>d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
- const params=new URLSearchParams({action:'TEMPLATE',text:'Evagenesis Biosciences · 10-minute consultation',dates:stamp(start)+'/'+stamp(new Date(start.getTime()+600000)),add:email,details:'Proposed consultation. Please confirm availability and send a Google Meet link.'});
- open('https://calendar.google.com/calendar/render?'+params,'_blank','noopener,noreferrer');
-};
 $('order').onsubmit=async e=>{
  e.preventDefault();const date=new Date($('start').value);
  if(mode==='meet'&&!(date.getTime()>Date.now())){$('start').setCustomValidity('Choose a future time.');$('start').reportValidity();return}
  if(mode!=='meet'&&!$('brief').value.trim()){$('brief').setCustomValidity('Please describe your request.');$('brief').reportValidity();return}
  let subject='Evagenesis | '+(offers[mode]?'Order request | ':'')+$('heading').textContent;
  let body=[$('person').value.trim(),$('email').value,$('heading').textContent,$('scope').textContent,mode==='meet'?$('start').value+' '+$('zone').textContent+' / '+date.toISOString():'',mode==='custom'?cats[$('specialty').selectedIndex]+' · '+$('total').textContent:'',$('sign').checked?'NDA required before sharing data':'',$('brief').value.trim()].filter(Boolean).join('\n\n');
+ if($('submit').disabled)return;
  const seq=++sequence;let status=$('status');status.replaceChildren();
- const url='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
- if($('website').value)return;
- const method=e.submitter?.id||'submit';
- function showDraft(message){
-  const copy=document.createElement('textarea');copy.readOnly=true;copy.setAttribute('aria-label','Copy your request');copy.value=subject+'\n\n'+body;
-  status.replaceChildren(message,copy);status.scrollIntoView({block:'nearest'});return copy
- }
- if(method==='submit'){
-  open('https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:email,su:subject,body}),'_blank','noopener,noreferrer');
-  showDraft('Press Send in Gmail to finish. If Gmail didn’t open, copy this request and email it to '+email+'.');return
- }
- if(method==='other'){showDraft('Press Send in your email app. If it didn’t open, copy the request below.');location.href=url;return}
- if(method==='copy'){
-  const copy=showDraft('Select and copy the request below.');copy.select();
-  try{await navigator.clipboard.writeText(copy.value);status.firstChild.textContent='Copied. Paste into an email to '+email+' and press Send.'}catch{}return
- }
- const send=$('automatic');
- if(send.disabled)return;
+ const send=$('submit');
+ if($('website').value||send.disabled)return;
  send.disabled=true;status.textContent='Sending your request…';
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000);
- const payload={name:$('person').value.trim(),email:$('email').value.trim(),message:body,_subject:subject,_template:'table',_honey:''};
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+ const payload={access_key:'3dc008b4-fa7c-4f86-9687-6d988c94ecad',from_name:'Evagenesis website',subject,name:$('person').value.trim(),email:$('email').value.trim(),message:body};
  try{
-  const response=await fetch('https://formsubmit.co/ajax/'+email,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',signal:ctrl.signal});
+  const response=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',signal:ctrl.signal});
   const result=await response.json();
   if(sequence!==seq)return;
-  if(!response.ok||String(result.success)!=='true'||/activat|confirm your email/i.test(result.message||''))throw Error('Unconfirmed');
-  status.textContent='FormSubmit accepted your request. I’ll follow up by email to confirm the details. No payment or booking has been made.';
-
+  if(!response.ok||result.success!==true)throw Error('Unconfirmed');
+  status.textContent=mode==='meet'?'Request sent. Please wait for a confirmation email and Google Meet link.':'Request sent. I’ll follow up by email to confirm the details.';
+  send.textContent='Sent ✓';
  }catch{
   if(sequence!==seq)return;
-  const a=document.createElement('a');a.href=url;a.textContent='Send this request by email';
-  const copy=document.createElement('textarea');copy.readOnly=true;copy.setAttribute('aria-label','Copy your request');copy.value=subject+'\n\n'+body;
-  status.replaceChildren('Delivery could not be confirmed. ',a,' or copy the details below to '+email+'.',copy)
- }finally{clearTimeout(timer);send.disabled=false;if(sequence===seq)status.scrollIntoView({block:'nearest'})}
+  send.disabled=false;
+  status.textContent='We couldn’t confirm delivery. Your details are still here. Try again or contact '+email+'.';
+ }finally{clearTimeout(timer);if(sequence===seq)status.scrollIntoView({block:'nearest'})}
 };
 for(let id of ['scatter','heat']){
  let shapes='',n=21,r=()=>((n=n*16807%2147483647)/2147483647);
