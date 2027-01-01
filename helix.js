@@ -25,6 +25,6 @@ function render(){
  ctx.restore();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'
 }
 function resize(){cv.width=Math.min(1800,Math.ceil(cv.clientWidth*devicePixelRatio));cv.height=cv.width*10/11;render()}
-function frame(now){if(!playing||!visible)return;if(now-last>47){angle+=Math.min(80,now-last)*.00012;last=now;render()}requestAnimationFrame(frame)}
+function frame(now){if(!playing||!visible)return;if(!document.querySelector("dialog[open]")&&now-last>47){angle+=Math.min(80,now-last)*.00012;last=now;render()}requestAnimationFrame(frame)}
 function sync(){pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'Pause DNA animation':'Play DNA animation');if(playing&&visible)requestAnimationFrame(frame)}
 pause.onclick=()=>{playing=!playing;sync()};motion.onchange=()=>{playing=!motion.matches;sync()};addEventListener('resize',resize);resize();new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(cv)

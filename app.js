@@ -31,44 +31,69 @@ const faq=[
 ['Do you provide medical or academic writing services?','No clinical advice, diagnoses, fabricated results or completion of assessed coursework. Poster design uses your own finished research content.'],
 ['Can you work with international teams?','Yes. I work remotely from Lahore, Pakistan (UTC+5), and communicate in English. Include your deadline and time zone in the request.']
 ];faq.forEach(([q,a])=>$('questions').insertAdjacentHTML('beforeend',`<details><summary>${q}</summary><p>${a}</p></details>`));
-let mode;const modal=$('modal'),email='evagenesis.bio@gmail.com';
+let mode,sequence=0;const modal=$('modal'),email='evagenesis.bio@gmail.com';
 function total(){let n=$('hours').valueAsNumber,r=rates[$('specialty').selectedIndex]*.92;$('total').textContent=$('hours').checkValidity()?money(r*n)+' estimated · '+n+' h × '+money(r):'Choose 1–200 whole hours'}
 $('hours').oninput=$('specialty').onchange=total;
 function openForm(k){
- if($('submit').disabled)return;mode=k;$('order').reset();$('status').replaceChildren();$('brief').setCustomValidity('');$('start').setCustomValidity('');
+ sequence++;mode=k;$('alternative').open=false;
+ $('hours').disabled=k!=='custom';$('start').disabled=k!=='meet';
+ $('brief').required=k!=='meet';$('brief').placeholder=k==='meet'?'Optional topic for the call':'Your goal, file types and preferred deadline. No sensitive details.';$('order').reset();$('status').replaceChildren();$('brief').setCustomValidity('');$('start').setCustomValidity('');
  $('policyText').hidden=k!=='privacy';$('order').hidden=k==='privacy';$('estimate').hidden=k!=='custom';$('meeting').hidden=k!=='meet';$('start').required=k==='meet';$('sign').checked=$('sign').disabled=k==='nda';
  $('heading').textContent=({meet:'Free 10-minute call',custom:'Custom quote',nda:'Request an NDA',privacy:'Privacy notice'})[k]||offers[k][0];
- $('scope').textContent=offers[k]?price(k)+' · '+offers[k][4]+' days · '+offers[k][1]:({meet:'Suggest a time for Google Meet. I’ll confirm by email.',nda:'Tell me whether you prefer your institutional form or the Evagenesis draft. No confidential details yet.'})[k]||'';
+ $('scope').textContent=offers[k]?price(k)+' · '+offers[k][4]+' days · '+offers[k][1]:({meet:'Propose a time for a 10-minute Google Meet.',nda:'Tell me whether you prefer your institutional form or the Evagenesis draft. No confidential details yet.'})[k]||'';
  $('zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone+' · Subject to confirmation';total();modal.showModal();modal.scrollTop=0
 }
 all('[data-open]').forEach(b=>b.onclick=()=>openForm(b.dataset.open));$('policy').onclick=()=>openForm('privacy');$('close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()};
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')};
 $('start').oninput=()=>$('start').setCustomValidity('');$('brief').oninput=()=>$('brief').setCustomValidity('');
+$('calendar').onclick=()=>{
+ const start=new Date($('start').value);
+ if(!(start.getTime()>Date.now())){$('start').setCustomValidity('Choose a future time.');$('start').reportValidity();return}
+ const stamp=d=>d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const params=new URLSearchParams({action:'TEMPLATE',text:'Evagenesis Biosciences · 10-minute consultation',dates:stamp(start)+'/'+stamp(new Date(start.getTime()+600000)),add:email,details:'Proposed consultation. Please confirm availability and send a Google Meet link.'});
+ open('https://calendar.google.com/calendar/render?'+params,'_blank','noopener,noreferrer');
+};
 $('order').onsubmit=async e=>{
  e.preventDefault();const date=new Date($('start').value);
  if(mode==='meet'&&!(date.getTime()>Date.now())){$('start').setCustomValidity('Choose a future time.');$('start').reportValidity();return}
- if(!$('brief').value.trim()){$('brief').setCustomValidity('Please describe your request.');$('brief').reportValidity();return}
+ if(mode!=='meet'&&!$('brief').value.trim()){$('brief').setCustomValidity('Please describe your request.');$('brief').reportValidity();return}
  let subject='Evagenesis | '+(offers[mode]?'Order request | ':'')+$('heading').textContent;
  let body=[$('person').value.trim(),$('email').value,$('heading').textContent,$('scope').textContent,mode==='meet'?$('start').value+' '+$('zone').textContent+' / '+date.toISOString():'',mode==='custom'?cats[$('specialty').selectedIndex]+' · '+$('total').textContent:'',$('sign').checked?'NDA required before sharing data':'',$('brief').value.trim()].filter(Boolean).join('\n\n');
- let status=$('status');status.replaceChildren();
+ const seq=++sequence;let status=$('status');status.replaceChildren();
  const url='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
  if($('website').value)return;
- const send=$('submit');
+ const method=e.submitter?.id||'submit';
+ function showDraft(message){
+  const copy=document.createElement('textarea');copy.readOnly=true;copy.setAttribute('aria-label','Copy your request');copy.value=subject+'\n\n'+body;
+  status.replaceChildren(message,copy);status.scrollIntoView({block:'nearest'});return copy
+ }
+ if(method==='submit'){
+  open('https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:email,su:subject,body}),'_blank','noopener,noreferrer');
+  showDraft('Press Send in Gmail to finish. If Gmail didn’t open, copy this request and email it to '+email+'.');return
+ }
+ if(method==='other'){showDraft('Press Send in your email app. If it didn’t open, copy the request below.');location.href=url;return}
+ if(method==='copy'){
+  const copy=showDraft('Select and copy the request below.');copy.select();
+  try{await navigator.clipboard.writeText(copy.value);status.firstChild.textContent='Copied. Paste into an email to '+email+' and press Send.'}catch{}return
+ }
+ const send=$('automatic');
  if(send.disabled)return;
  send.disabled=true;status.textContent='Sending your request…';
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000);
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000);
  const payload={name:$('person').value.trim(),email:$('email').value.trim(),message:body,_subject:subject,_template:'table',_honey:''};
  try{
   const response=await fetch('https://formsubmit.co/ajax/'+email,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',signal:ctrl.signal});
   const result=await response.json();
+  if(sequence!==seq)return;
   if(!response.ok||String(result.success)!=='true'||/activat|confirm your email/i.test(result.message||''))throw Error('Unconfirmed');
   status.textContent='FormSubmit accepted your request. I’ll follow up by email to confirm the details. No payment or booking has been made.';
-  $('order').reset();total();
+
  }catch{
+  if(sequence!==seq)return;
   const a=document.createElement('a');a.href=url;a.textContent='Send this request by email';
   const copy=document.createElement('textarea');copy.readOnly=true;copy.setAttribute('aria-label','Copy your request');copy.value=subject+'\n\n'+body;
   status.replaceChildren('Delivery could not be confirmed. ',a,' or copy the details below to '+email+'.',copy)
- }finally{clearTimeout(timer);send.disabled=false;status.scrollIntoView({block:'nearest'})}
+ }finally{clearTimeout(timer);send.disabled=false;if(sequence===seq)status.scrollIntoView({block:'nearest'})}
 };
 for(let id of ['scatter','heat']){
  let shapes='',n=21,r=()=>((n=n*16807%2147483647)/2147483647);

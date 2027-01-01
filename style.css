@@ -15,3 +15,11 @@ header.wrap{width:100%;background:white;color:#17193b;padding:0 max(7%,calc((100
 .brand img{width:238px;max-width:42vw;height:auto}.hero header .outline{background:#17193b;color:white;border:0}.hero header a:hover,.hero #menu:hover{color:#ab295e}.hero header .outline:hover{background:#ab295e;color:white}.hero,.dark{background-color:#10122d}.hero{background:radial-gradient(ellipse at 76% 46%,#222451 0%,#171934 34%,transparent 64%),#0c1029}html{--ink:#17193b;--a:#ffb5d3;--rule:#dddce6}.label,#offers button,li::marker,output{color:#a32359}.custom,.mint,.tabs [aria-pressed=true]{background:#faeaf1}.tabs [aria-pressed=true]{color:#9d2354}#offers svg{stroke:#ac285d}.btn:hover{background:#a32359}.trap{display:none!important}#submit:disabled{opacity:.65;cursor:wait}#fallback{display:inline-block;margin:10px 0 0;font-size:14px;text-decoration:underline;color:#90204c}
 @media(max-width:1000px){header.wrap{padding:0 4%}.brand img{width:192px}}
 @media(max-width:780px){header.wrap{height:76px}nav{width:92%;background:white;box-shadow:0 12px 30px #10122d33}.hero header .outline{font-size:12px}.brand img{width:min(43vw,190px)}}
+.delivery{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.delivery button:not(.btn){color:#92224e;text-decoration:underline;padding:8px 0}
+.hint,#alternative,#status{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#meeting h4{border-top:1px solid #ddd;padding-top:18px;margin:18px 0 0}
+#meeting input{min-width:0;max-width:100%;appearance:none}
+#alternative summary{font-size:15px}
+#status:empty{display:none}
+@media(max-width:420px){.outline{padding:9px;font-size:11px!important;white-space:nowrap}}

@@ -3,12 +3,12 @@
 <meta name="description" content="Independent bioinformatics, scientific figures and research design by Muneeb Shahzad. Explore prices or request a free 10-minute consultation.">
 <meta name="referrer" content="strict-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; connect-src https://formsubmit.co; img-src 'self' data:">
 <title>Evagenesis Biosciences — Bioinformatics &amp; Scientific Design</title>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="helix.js"></script><script defer src="app.js"></script></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3"><script defer src="helix.js?v=3"></script><script defer src="app.js?v=3"></script></head>
 <body id="top"><div class="hero">
 <canvas aria-hidden="true"></canvas>
 <header class="wrap"><a class="brand" href="#top"><img alt="Evagenesis Biosciences" src="logo.svg" width="1290" height="314"></a>
 <nav id="nav"><a href="#services">Services</a><a href="#work">Research</a><a href="#about">About</a><a href="#faq">FAQs</a></nav>
-<button class="outline" data-open="meet">Book a free call <b>↗</b></button><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button></header>
+<button class="outline" data-open="meet">Request a free call <b>↗</b></button><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button></header>
 <div class="wrap intro">
 <div class="label"><i></i> Independent bioinformatics studio</div>
 <h1>Clarity in<br><em>biological data.</em></h1>
@@ -33,13 +33,17 @@
 <dialog id="modal" aria-labelledby="heading"><button aria-label="Close" id="close">×</button><div class="label">Evagenesis Biosciences</div><h3 id="heading"></h3>
 <form id="order"><p id="scope"></p>
 <div id="estimate"><label>Specialty<select id="specialty"></select></label><label>Estimated hours (1–200)<input type="number" id="hours" min="1" max="200" value="3" required></label><output id="total"></output><p>Estimate only. I’ll confirm the hours and price in writing.</p></div>
-<div id="meeting"><label>Preferred start in your local time<input type="datetime-local" id="start"></label><p id="zone"></p></div>
+<div id="meeting"><label>Preferred start in your local time<input type="datetime-local" id="start"></label><p id="zone"></p><button type="button" class="btn" id="calendar">Open Google Calendar ↗</button><p class="hint">Choose a time above, then save the event and send the invitation to Evagenesis. I’ll confirm by email and share a Meet link.</p><h4>Or request a time by email</h4></div>
 <label>Your name<input id="person" required maxlength="70" autocomplete="name" pattern=".*\S.*"></label><label>Email<input id="email" type="email" required maxlength="120" autocomplete="email"></label>
 <label>Project outline <textarea id="brief" maxlength="550" required placeholder="Your goal, file types and preferred deadline. No sensitive details."></textarea></label>
 <label class="check"><input type="checkbox" id="sign"> Request an NDA before sharing data</label>
-<p id="notice">Only include non-confidential information. FormSubmit forwards your details to Evagenesis via Gmail. No charge or automatic booking.</p>
+<p id="notice">Include only non-confidential details. Review the draft and press Send in your email app. No payment or automatic booking.</p>
 <label class="trap" aria-hidden="true">Leave blank<input autocomplete="off" tabindex="-1" id="website"></label>
-<button class="btn" type="submit" id="submit">Send request ↗</button><br><a id="fallback" href="mailto:evagenesis.bio@gmail.com">Prefer email? Contact Evagenesis directly</a>
+<div class="delivery"><button class="btn" type="submit" id="submit">Open Gmail draft ↗</button>
+<button type="submit" id="other">Use email app</button>
+<button type="submit" id="copy">Copy request</button></div>
+<p class="hint">Send to <strong>evagenesis.bio@gmail.com</strong></p>
 <div id="status" role="status"></div>
-</form><div id="policyText" hidden><p>This site uses no advertising trackers, analytics or marketing cookies. The hosting provider may log requests for security. External sites have their own policies.</p><p id="handling">When you submit a request, <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a> processes your name, email address, request details and any meeting preference and forwards them to our Gmail inbox. You can also email us directly to skip FormSubmit. We don’t ask for payment details or research files here.</p><p>For corrections or deletion requests, email evagenesis.bio@gmail.com. Project records may need to be retained for legal obligations. Data transfer and deletion terms are agreed separately before work begins.</p></div></dialog>
+<details id="alternative"><summary>Try FormSubmit instead</summary><p class="hint">FormSubmit processes your contact details and brief. Delivery is unverified. Use email for time-sensitive requests.</p><button class="btn" type="submit" id="automatic">Send via FormSubmit</button></details>
+</form><div id="policyText" hidden><p>This site uses no advertising trackers, analytics or marketing cookies. The hosting provider may log requests for security. External sites have their own policies.</p><p id="handling">Gmail and Google Calendar open prefilled drafts with Google. Calendar receives the proposed time and service title only, plus our contact address. If you choose the FormSubmit option, <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a> processes your name, email address, request details and any meeting preference and forwards them to our Gmail inbox. You can also email us directly to skip FormSubmit. We don’t ask for payment details or research files here.</p><p>For corrections or deletion requests, email evagenesis.bio@gmail.com. Project records may need to be retained for legal obligations. Data transfer and deletion terms are agreed separately before work begins.</p></div></dialog>
 </body></html>
